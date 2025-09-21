@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBotz – Intelligent Chatbots for Smarter Enterprises</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F6F2; /* A warm, natural off-white */
+            color: #3D3D3D; /* A dark, earthy gray for text */
+        }
+
+        /* Custom styles for a clean, natural aesthetic */
+        .natural-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+        .natural-shadow-lg {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07), 0 5px 10px rgba(0, 0, 0, 0.04);
+        }
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+            @apply inline-block px-6 py-3 rounded-lg font-bold tracking-wide uppercase text-sm transition-all duration-300 ease-in-out transform hover:-translate-y-0.5;
+        }
+        .btn-primary {
+            @apply bg-[#4A6C6F] text-white hover:bg-[#3B565A] natural-shadow border-2 border-[#4A6C6F] hover:shadow-lg; /* Calming Teal */
+        }
+        .btn-secondary {
+            @apply bg-transparent text-[#4A6C6F] hover:bg-[#E6EFEE] natural-shadow border-2 border-[#4A6C6F] hover:shadow-lg; /* Teal Outline Style */
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: #2C4A4C; /* A darker shade of teal for headings */
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Chatbot styling */
+        .chat-container {
+            scrollbar-width: thin;
+            scrollbar-color: #A0AEC0 #F8F6F2;
+        }
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-container::-webkit-scrollbar-track {
+            background: #F8F6F2;
+        }
+        .chat-container::-webkit-scrollbar-thumb {
+            background-color: #A0AEC0;
+            border-radius: 10px;
+            border: 3px solid #F8F6F2;
+        }
+        .user-message {
+            @apply bg-[#E6EFEE] text-right ml-auto;
+        }
+        .bot-message {
+            @apply bg-white text-left mr-auto;
+        }
+        .message {
+            @apply p-3 rounded-lg max-w-xs md:max-w-md mb-2 break-words;
+        }
+
+        /* FAQ Accordion Styling */
+        .faq-item details > summary {
+            list-style: none; /* Remove default marker */
+        }
+        .faq-item details > summary::-webkit-details-marker {
+            display: none; /* Remove default marker for Safari */
+        }
+        .faq-item details[open] .plus-icon {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-[#F8F6F2]/80 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-200/50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-[#2C4A4C]">ChatBotz</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-[#4A6C6F] transition-colors">About Us</a>
+                <a href="#features" class="text-gray-600 hover:text-[#4A6C6F] transition-colors">Features</a>
+                <a href="#pricing" class="text-gray-600 hover:text-[#4A6C6F] transition-colors">Plans</a>
+                <a href="#faq" class="text-gray-600 hover:text-[#4A6C6F] transition-colors">FAQ</a>
+                <a href="#demo" class="text-gray-600 hover:text-[#4A6C6F] transition-colors">Demo</a>
+            </nav>
+            <a href="mailto:yegitigvkrishna@gmail.com?subject=Want%20to%20book%20a%20meeting&body=Hi%20bro,%0A%0AI%20am%20from%20XYZ%20company%20or%20business%20or%20website.%0AI%20want%20to%20talk%20to%20you%20about%20integration%20of%20intelligent%20chatbot%20for%20our%20enterprise.%0A%0AThank%20You,%0A%3CName%3E" class="hidden md:block btn btn-primary">📞 📧 Book a Call/Demo</a>
+            <button id="mobile-menu-button" class="md:hidden text-2xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#F8F6F2] py-4">
+            <a href="#about" class="block text-center py-2 text-gray-600 hover:text-[#4A6C6F]">About Us</a>
+            <a href="#features" class="block text-center py-2 text-gray-600 hover:text-[#4A6C6F]">Features</a>
+            <a href="#pricing" class="block text-center py-2 text-gray-600 hover:text-[#4A6C6F]">Plans</a>
+            <a href="#faq" class="block text-center py-2 text-gray-600 hover:text-[#4A6C6F]">FAQ</a>
+            <a href="#demo" class="block text-center py-2 text-gray-600 hover:text-[#4A6C6F]">Demo</a>
+            <a href="mailto:yegitigvkrishna@gmail.com?subject=Want%20to%20book%20a%20meeting&body=Hi%20bro,%0A%0AI%20am%20from%20XYZ%20company%20or%20business%20or%20website.%0AI%20want%20to%20talk%20to%20you%20about%20integration%20of%20intelligent%20chatbot%20for%20our%20enterprise.%0A%0AThank%20You,%0A%3CName%3E" class="block text-center w-3/4 mx-auto mt-4 py-2 btn btn-primary">📞 📧 Book a Call/Demo</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">ChatBotz – Empowering Enterprises with Intelligent Chatbots.</h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8">We build enterprise-ready intelligent chatbot solutions that transform business efficiency. Our tagline is "Intelligent Chatbots for Smarter Enterprises".</p>
+                <div class="flex justify-center space-x-4">
+                    <a href="mailto:yegitigvkrishna@gmail.com?subject=Want%20to%20book%20a%20meeting&body=Hi%20bro,%0A%0AI%20am%20from%20XYZ%20company%20or%20business%20or%20website.%0AI%20want%20to%20talk%20to%20you%20about%20integration%20of%20intelligent%20chatbot%20for%20our%20enterprise.%0A%0AThank%20You,%0A%3CName%3E" class="btn btn-primary">📞 📧 Book a Call/Demo</a>
+                    <a href="#features" class="btn btn-secondary">🤖 Explore Features</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Us Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">About ChatBotz</h2>
+                    <p class="text-lg text-gray-600 mt-2">Our mission is to seamlessly integrate intelligent chatbots into enterprises.</p>
+                </div>
+                <div class="max-w-4xl mx-auto text-gray-700 leading-relaxed text-center">
+                    <p class="mb-6">ChatBotz was founded with a singular vision: to bridge the gap between complex enterprise needs and the power of conversational AI. We saw a world where businesses struggled with inefficiencies, customer engagement, and scalability. Our solution is to create bespoke, intelligent chatbots that don't just answer questions, but actively solve problems, streamline workflows, and drive growth. We believe in building smarter enterprises, one conversation at a time.</p>
+                    <h3 class="text-2xl font-bold text-[#2C4A4C] mb-6 mt-10">Our Founders</h3>
+                    <div class="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-12">
+                        <div class="text-center">
+                            <img src="https://placehold.co/100x100/E6EFEE/4A6C6F?text=KSA" class="rounded-full mx-auto mb-2 natural-shadow" alt="K. Syed Ali">
+                            <h4 class="font-semibold text-lg">K. Syed Ali</h4>
+                            <a href="https://www.linkedin.com/in/s-y-e-d-a-l-i-ab2640319/" target="_blank" rel="noopener noreferrer" class="text-[#4A6C6F] hover:underline">LinkedIn Profile</a>
+                        </div>
+                        <div class="text-center">
+                            <img src="https://placehold.co/100x100/E6EFEE/4A6C6F?text=EGV" class="rounded-full mx-auto mb-2 natural-shadow" alt="E.G V Krishna">
+                            <h4 class="font-semibold text-lg">E.G V Krishna</h4>
+                            <a href="https://www.linkedin.com/in/guru-venkata-krishna-egiti-46070a303/" target="_blank" rel="noopener noreferrer" class="text-[#4A6C6F] hover:underline">LinkedIn Profile</a>
+                        </div>
+                        <div class="text-center">
+                            <img src="https://placehold.co/100x100/E6EFEE/4A6C6F?text=PR" class="rounded-full mx-auto mb-2 natural-shadow" alt="P. Raju">
+                            <h4 class="font-semibold text-lg">P. Raju</h4>
+                            <a href="https://www.linkedin.com/in/punuri-raju-08507833a/" target="_blank" rel="noopener noreferrer" class="text-[#4A6C6F] hover:underline">LinkedIn Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Features Section -->
+        <section id="features" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Features & Benefits</h2>
+                    <p class="text-lg text-gray-600 mt-2">Designed for the modern enterprise.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-lg natural-shadow hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-bold mb-3 text-[#2C4A4C]">Significant Cost Reduction</h3>
+                        <p class="text-gray-600">Automate repetitive tasks and customer queries, reducing the need for extensive human support and operational overhead.</p>
+                    </div>
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-lg natural-shadow hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-bold mb-3 text-[#2C4A4C]">Productivity Boost</h3>
+                        <p class="text-gray-600">Free up your team to focus on high-value tasks while our chatbots handle routine inquiries and processes 24/7.</p>
+                    </div>
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-lg natural-shadow hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-bold mb-3 text-[#2C4A4C]">Enterprise-Grade Scalability</h3>
+                        <p class="text-gray-600">Our solutions are built to grow with you, effortlessly handling increasing volumes of interactions without compromising performance.</p>
+                    </div>
+                     <!-- Feature Card -->
+                     <div class="bg-white p-8 rounded-lg natural-shadow hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-bold mb-3 text-[#2C4A4C]">Improved Customer Engagement</h3>
+                        <p class="text-gray-600">Provide instant, accurate, and personalized responses to your customers, enhancing satisfaction and loyalty.</p>
+                    </div>
+                     <!-- Feature Card -->
+                     <div class="bg-white p-8 rounded-lg natural-shadow hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-bold mb-3 text-[#2C4A4C]">Easy Integration</h3>
+                        <p class="text-gray-600">Our chatbots are designed for seamless integration with your existing enterprise systems, CRMs, and databases.</p>
+                    </div>
+                     <!-- Feature Card -->
+                     <div class="bg-white p-8 rounded-lg natural-shadow hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-bold mb-3 text-[#2C4A4C]">Customizable Intelligence</h3>
+                        <p class="text-gray-600">Tailor the chatbot's knowledge base, personality, and workflows to perfectly match your brand voice and business needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Plans & Pricing</h2>
+                    <p class="text-lg text-gray-600 mt-2">Transparent pricing for businesses of all sizes.</p>
+                </div>
+                <div class="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Pricing Plan: Starter -->
+                    <div class="border rounded-lg p-8 flex flex-col natural-shadow">
+                        <h3 class="text-2xl font-bold text-[#2C4A4C] mb-4">Starter</h3>
+                        <p class="text-gray-600 mb-6 h-16">Ideal for small businesses or teams getting started with automation.</p>
+                        <p class="text-4xl font-bold mb-6">₹999<span class="text-lg font-normal text-gray-500">/mo</span></p>
+                        <ul class="space-y-4 text-gray-700 mb-8 flex-grow">
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> 1 Chatbot</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> Basic Integration</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> 1,000 interactions/mo</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> Email Support</li>
+                        </ul>
+                        <a href="mailto:yegitigvkrishna@gmail.com?subject=Inquiry%20about%20Starter%20Plan" class="btn btn-secondary w-full text-center">Get Started</a>
+                    </div>
+                    <!-- Pricing Plan: Professional -->
+                    <div class="border-2 border-[#4A6C6F] rounded-lg p-8 flex flex-col natural-shadow-lg relative">
+                        <p class="absolute top-0 -translate-y-1/2 bg-[#4A6C6F] text-white px-4 py-1 rounded-full text-sm font-semibold">Most Popular</p>
+                        <h3 class="text-2xl font-bold text-[#2C4A4C] mb-4">Professional</h3>
+                        <p class="text-gray-600 mb-6 h-16">For growing businesses that require more advanced features and support.</p>
+                        <p class="text-4xl font-bold mb-6">₹1,599<span class="text-lg font-normal text-gray-500">/mo</span></p>
+                        <ul class="space-y-4 text-gray-700 mb-8 flex-grow">
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> 5 Chatbots</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> Advanced CRM Integration</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> 10,000 interactions/mo</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> Priority Email & Chat Support</li>
+                        </ul>
+                        <a href="mailto:yegitigvkrishna@gmail.com?subject=Inquiry%20about%20Professional%20Plan" class="btn btn-primary w-full text-center">Choose Plan</a>
+                    </div>
+                    <!-- Pricing Plan: Enterprise -->
+                    <div class="border rounded-lg p-8 flex flex-col natural-shadow">
+                        <h3 class="text-2xl font-bold text-[#2C4A4C] mb-4">Enterprise</h3>
+                        <p class="text-gray-600 mb-6 h-16">The ultimate solution for large organizations with custom needs.</p>
+                        <p class="text-4xl font-bold mb-6">Let's Talk</p>
+                        <ul class="space-y-4 text-gray-700 mb-8 flex-grow">
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> Unlimited Chatbots</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> Custom System Integrations</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> Unlimited interactions</li>
+                            <li class="flex items-center"><span class="text-[#4A6C6F] mr-2">✔</span> Dedicated Account Manager</li>
+                        </ul>
+                        <a href="mailto:yegitigvkrishna@gmail.com?subject=Inquiry%20about%20Enterprise%20Plan" class="btn btn-secondary w-full text-center">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FAQ Section -->
+        <section id="faq" class="py-20">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
+                </div>
+                <div class="space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item bg-white rounded-lg natural-shadow">
+                        <details>
+                            <summary class="flex justify-between items-center p-6 cursor-pointer">
+                                <h4 class="font-semibold text-lg text-[#2C4A4C]">What is ChatBotz?</h4>
+                                <span class="plus-icon text-2xl text-[#4A6C6F] transition-transform duration-300">+</span>
+                            </summary>
+                            <p class="p-6 pt-0 text-gray-600">ChatBotz is a specialized venture focused on building and integrating intelligent, enterprise-grade chatbot solutions. We help businesses automate processes, improve customer engagement, and boost productivity through customized conversational AI.</p>
+                        </details>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item bg-white rounded-lg natural-shadow">
+                        <details>
+                            <summary class="flex justify-between items-center p-6 cursor-pointer">
+                                <h4 class="font-semibold text-lg text-[#2C4A4C]">How is it different from other chatbot builders?</h4>
+                                <span class="plus-icon text-2xl text-[#4A6C6F] transition-transform duration-300">+</span>
+                            </summary>
+                            <p class="p-6 pt-0 text-gray-600">Unlike generic, off-the-shelf chatbot platforms, ChatBotz focuses on deep enterprise integration. We don't just provide a tool; we provide a complete solution. This includes custom development to fit your existing workflows, scalability to handle enterprise-level demand, and dedicated support to ensure your chatbot evolves with your business.</p>
+                        </details>
+                    </div>
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item bg-white rounded-lg natural-shadow">
+                        <details>
+                            <summary class="flex justify-between items-center p-6 cursor-pointer">
+                                <h4 class="font-semibold text-lg text-[#2C4A4C]">Can we customize integrations for our specific enterprise needs?</h4>
+                                <span class="plus-icon text-2xl text-[#4A6C6F] transition-transform duration-300">+</span>
+                            </summary>
+                            <p class="p-6 pt-0 text-gray-600">Absolutely. Customization is at the core of what we do. Our 'Enterprise' plan is specifically designed for this. We work closely with you to understand your unique systems, databases, and APIs to build a chatbot that integrates seamlessly and performs exactly as you need it to.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Demo ChatBot Section -->
+        <section id="demo" class="py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Try Our Demo ChatBot</h2>
+                    <p class="text-lg text-gray-600 mt-2">Ask it anything about ChatBotz, our features, or pricing.</p>
+                </div>
+                <div class="bg-[#F8F6F2] rounded-lg natural-shadow-lg p-4 md:p-6">
+                    <div id="chat-window" class="h-96 overflow-y-auto flex flex-col p-4 chat-container">
+                        <!-- Chat messages will appear here -->
+                        <div class="bot-message message natural-shadow">
+                            <p>Hello! I'm the ChatBotz demo assistant. Feel free to ask me about our venture, founders, plans, or features. How can I help you today?</p>
+                        </div>
+                    </div>
+                    <div id="chat-loader" class="text-center p-2 hidden">
+                        <div class="flex items-center justify-start ml-2">
+                            <div class="w-3 h-3 bg-gray-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                            <div class="w-3 h-3 bg-gray-400 rounded-full animate-bounce [animation-delay:-0.15s] mx-1"></div>
+                            <div class="w-3 h-3 bg-gray-400 rounded-full animate-bounce"></div>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex">
+                        <input type="text" id="chat-input" class="w-full px-4 py-3 rounded-l-lg border-t border-b border-l border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4A6C6F]" placeholder="Type your message...">
+                        <button id="chat-send" class="btn btn-primary rounded-l-none px-4 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="bg-[#2C4A4C] text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-4">ChatBotz</h3>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#about" class="hover:underline">About</a>
+                <a href="#features" class="hover:underline">Features</a>
+                <a href="#pricing" class="hover:underline">Plans</a>
+                <a href="#demo" class="hover:underline">Demo</a>
+            </div>
+            <p class="text-gray-300 mb-2">© <span id="current-year"></span> ChatBotz. All rights reserved.</p>
+            <p class="text-gray-400 text-sm">Founded by K. Syed Ali, E.G V Krishna, and P. Raju.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ChatBot Logic
+        const chatWindow = document.getElementById('chat-window');
+        const chatInput = document.getElementById('chat-input');
+        const chatSendButton = document.getElementById('chat-send');
+        const chatLoader = document.getElementById('chat-loader');
+
+        const API_KEY = 'AIzaSyDJmbRPfxw3LEm_hnrbqsNWl4QOUYsmDpE';
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+        
+        // This is the knowledge base for the chatbot, derived from the website content.
+        const websiteContext = `
+            Venture Name: ChatBotz
+            Tagline: "Intelligent Chatbots for Smarter Enterprises"
+            Mission: To build and integrate enterprise-ready intelligent chatbot solutions that transform business efficiency. We bridge the gap between complex enterprise needs and conversational AI.
+
+            Founders:
+            - K. Syed Ali (LinkedIn: https://www.linkedin.com/in/s-y-e-d-a-l-i-ab2640319/)
+            - E.G V Krishna (LinkedIn: https://www.linkedin.com/in/guru-venkata-krishna-egiti-46070a303/)
+            - P. Raju (LinkedIn: https://www.linkedin.com/in/punuri-raju-08507833a/)
+
+            Features:
+            - Cost Reduction: Automate tasks to reduce operational overhead.
+            - Productivity Boost: Frees up human teams for high-value work.
+            - Enterprise-Grade Scalability: Handles growing interaction volumes.
+            - Improved Customer Engagement: Provides instant, personalized responses.
+            - Easy Integration: Seamlessly connects with existing enterprise systems (CRMs, databases).
+            - Customizable Intelligence: Tailored knowledge, personality, and workflows.
+
+            Pricing Plans:
+            1. Starter: ₹999/mo. Includes 1 chatbot, basic integration, 1,000 interactions/mo, email support.
+            2. Professional: ₹1,599/mo. Most popular. Includes 5 chatbots, advanced CRM integration, 10,000 interactions/mo, priority support.
+            3. Enterprise: Custom pricing ("Let's Talk"). Includes unlimited chatbots, custom integrations, unlimited interactions, dedicated account manager.
+
+            FAQs:
+            - What is ChatBotz? A venture specializing in custom enterprise-grade chatbot solutions.
+            - How is it different? We focus on deep, custom integration and provide a full solution, not just a tool.
+            - Can integrations be customized? Yes, customization is our core strength, especially in the Enterprise plan.
+        `;
+
+        const systemInstruction = {
+            parts: [{
+                text: `You are the "ChatBotz Demo Assistant", a friendly and professional AI. Your ONLY goal is to answer questions based STRICTLY on the provided website context. Do not invent information.
+
+                **CONTEXT:**
+                ${websiteContext}
+
+                **RULES:**
+                1.  If the user's query can be answered using the context, provide a concise and helpful answer.
+                2.  If the user asks a question that is outside the scope of the provided context (e.g., about other companies, general knowledge, inappropriate topics), you MUST respond with this EXACT phrase and nothing else: "This seems like an important query. Please consult one of our founders directly via LinkedIn." Then, provide the founders' names with their LinkedIn links.
+                3.  Be polite and maintain a professional tone. Do not use emojis.`
+            }]
+        };
+
+        const sendMessage = async () => {
+            const userMessage = chatInput.value.trim();
+            if (!userMessage) return;
+
+            // Display user message
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'user-message message natural-shadow';
+            userMessageDiv.innerHTML = `<p>${userMessage}</p>`;
+            chatWindow.appendChild(userMessageDiv);
+
+            chatInput.value = '';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+            chatLoader.classList.remove('hidden');
+
+            try {
+                const payload = {
+                    contents: [{
+                        parts: [{ text: userMessage }]
+                    }],
+                    systemInstruction: systemInstruction,
+                };
+                
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                let botResponse = 'Sorry, something went wrong. Please try again.';
+
+                if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts[0].text) {
+                    botResponse = data.candidates[0].content.parts[0].text;
+                }
+                
+                // The out-of-scope response needs clickable links, which the API won't generate directly.
+                // So we detect the trigger phrase and format it ourselves.
+                if (botResponse.includes("Please consult one of our founders")) {
+                     botResponse = `This seems like an important query. Please consult one of our founders directly via LinkedIn.<br><br>
+                     - <a href="https://www.linkedin.com/in/s-y-e-d-a-l-i-ab2640319/" target="_blank" rel="noopener noreferrer" class="text-[#4A6C6F] hover:underline">K. Syed Ali</a><br>
+                     - <a href="https://www.linkedin.com/in/guru-venkata-krishna-egiti-46070a303/" target="_blank" rel="noopener noreferrer" class="text-[#4A6C6F] hover:underline">E.G V Krishna</a><br>
+                     - <a href="https://www.linkedin.com/in/punuri-raju-08507833a/" target="_blank" rel="noopener noreferrer" class="text-[#4A6C6F] hover:underline">P. Raju</a>`;
+                }
+
+
+                // Display bot message
+                const botMessageDiv = document.createElement('div');
+                botMessageDiv.className = 'bot-message message natural-shadow';
+                botMessageDiv.innerHTML = `<p>${botResponse}</p>`;
+                chatWindow.appendChild(botMessageDiv);
+
+            } catch (error) {
+                console.error("ChatBot Error:", error);
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'bot-message message natural-shadow';
+                errorDiv.innerHTML = `<p>I'm having trouble connecting right now. Please check the console for details or try again later.</p>`;
+                chatWindow.appendChild(errorDiv);
+            } finally {
+                chatLoader.classList.add('hidden');
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+        };
+
+        chatSendButton.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
